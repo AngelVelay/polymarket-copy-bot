@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Auto-restart launchd agent for the polymarket bot.
+
+  Install:
+    cp scripts/com.polymarket.bot.plist ~/Library/LaunchAgents/
+    launchctl load ~/Library/LaunchAgents/com.polymarket.bot.plist
+
+  Uninstall:
+    launchctl unload ~/Library/LaunchAgents/com.polymarket.bot.plist
+    rm ~/Library/LaunchAgents/com.polymarket.bot.plist
+
+  Tail logs:
+    tail -f /tmp/polymarket-bot-launchd.log
+    tail -f /tmp/polymarket-bot-launchd.err
+
+  Stop temporarily (without uninstall):
+    launchctl stop com.polymarket.bot
+
+  Start manually:
+    launchctl start com.polymarket.bot
+
+  KeepAlive=true → if the bot exits with any code, launchd respawns it.
+  ThrottleInterval=30 → minimum 30s between respawns (so a crash loop doesn't
+  hammer Polymarket). Combined with the bot's PID lock, double-arranque is
+  imposible.
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.polymarket.bot</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/bin/npm</string>
+        <string>start</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/angelvelay/Desktop/polymarket-copy-bot</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+        <key>NODE_ENV</key>
+        <string>production</string>
+    </dict>
+
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>KeepAlive</key>
+    <true/>
+
+    <key>ThrottleInterval</key>
+    <integer>30</integer>
+
+    <key>StandardOutPath</key>
+    <string>/tmp/polymarket-bot-launchd.log</string>
+
+    <key>StandardErrorPath</key>
+    <string>/tmp/polymarket-bot-launchd.err</string>
+</dict>
+</plist>

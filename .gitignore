@@ -1,0 +1,29 @@
+# Environment
+.env
+.env.local
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# Data (DB, logs, exports)
+data/
+!data/.gitkeep
+
+# Dependencies
+node_modules/
+
+# Reports (generated artifacts)
+backtest_report.json
+backtest_report.html
+replay_report.json
+traders_export.json
+trades_export.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/settings.json
+.idea/

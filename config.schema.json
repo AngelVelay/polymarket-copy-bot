@@ -1,0 +1,134 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "polymarket-copy-bot-config",
+  "title": "PolymarketCopyBotConfig",
+  "type": "object",
+  "required": [
+    "bot",
+    "risk",
+    "backtester",
+    "traderSelection",
+    "alerts",
+    "dashboard"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "bot": {
+      "type": "object",
+      "required": ["pollIntervalSeconds", "mode"],
+      "additionalProperties": false,
+      "properties": {
+        "pollIntervalSeconds": { "type": "integer", "minimum": 10, "maximum": 300 },
+        "mode": { "type": "string", "enum": ["shadow", "live", "replay"] },
+        "shadowStartingBalance": { "type": "number", "minimum": 1 }
+      }
+    },
+    "risk": {
+      "type": "object",
+      "required": [
+        "defaultTradeAmountUSD",
+        "maxSingleTradePercent",
+        "maxTotalExposurePercent",
+        "absolutePositionCapUSD",
+        "dailyLossKillSwitchUSD",
+        "sessionLossCircuitBreakerPercent",
+        "positionStopLossPercent",
+        "minMarketLiquidityUSD",
+        "minOutcomePrice",
+        "maxOutcomePrice",
+        "maxMarketResolveDays",
+        "allowedCategories",
+        "smartSizing"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "defaultTradeAmountUSD": { "type": "number", "minimum": 1 },
+        "maxSingleTradePercent": { "type": "number", "minimum": 0.01, "maximum": 1 },
+        "maxTotalExposurePercent": { "type": "number", "minimum": 0.01, "maximum": 1 },
+        "absolutePositionCapUSD": { "type": "number", "minimum": 10 },
+        "dailyLossKillSwitchUSD": { "type": "number", "minimum": 1 },
+        "sessionLossCircuitBreakerPercent": { "type": "number", "minimum": 0.01, "maximum": 1 },
+        "positionStopLossPercent": { "type": "number", "minimum": 0.01, "maximum": 1 },
+        "minMarketLiquidityUSD": { "type": "number", "minimum": 0 },
+        "minOutcomePrice": { "type": "number", "minimum": 0, "maximum": 1 },
+        "maxOutcomePrice": { "type": "number", "minimum": 0, "maximum": 1 },
+        "maxMarketResolveDays": { "type": "integer", "minimum": 1 },
+        "allowedCategories": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        },
+        "smartSizing": { "type": "boolean" }
+      }
+    },
+    "backtester": {
+      "type": "object",
+      "required": [
+        "lookbackDays",
+        "inSampleDays",
+        "minWinRate",
+        "minAvgROI",
+        "maxDrawdown",
+        "maxOutOfSampleDegradation",
+        "refreshIntervalHours"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "lookbackDays": { "type": "integer", "minimum": 7 },
+        "inSampleDays": { "type": "integer", "minimum": 5 },
+        "minWinRate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "minAvgROI": { "type": "number", "minimum": 0 },
+        "maxDrawdown": { "type": "number", "minimum": 0, "maximum": 1 },
+        "maxOutOfSampleDegradation": { "type": "number", "minimum": 0, "maximum": 1 },
+        "refreshIntervalHours": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "traderSelection": {
+      "type": "object",
+      "required": [
+        "maxTrackedTraders",
+        "minWeeklyVolumeUSD",
+        "consecutiveLossPauseThreshold",
+        "consecutiveLossPauseHours",
+        "rollingROIRemovalThreshold"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "maxTrackedTraders": { "type": "integer", "minimum": 1, "maximum": 50 },
+        "minWeeklyVolumeUSD": { "type": "number", "minimum": 0 },
+        "consecutiveLossPauseThreshold": { "type": "integer", "minimum": 1 },
+        "consecutiveLossPauseHours": { "type": "integer", "minimum": 1 },
+        "rollingROIRemovalThreshold": { "type": "number" }
+      }
+    },
+    "alerts": {
+      "type": "object",
+      "required": ["discord", "largeTradeSThresholdUSD", "enableDailySummary", "enableWeeklyReport"],
+      "additionalProperties": false,
+      "properties": {
+        "discord": {
+          "type": "object",
+          "required": ["enabled"],
+          "additionalProperties": false,
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "webhookUrl": { "type": "string" }
+          }
+        },
+        "largeTradeSThresholdUSD": { "type": "number", "minimum": 0 },
+        "enableDailySummary": { "type": "boolean" },
+        "enableWeeklyReport": { "type": "boolean" }
+      }
+    },
+    "dashboard": {
+      "type": "object",
+      "required": ["port", "autoOpen", "refreshIntervalSeconds"],
+      "additionalProperties": false,
+      "properties": {
+        "port": { "type": "integer", "minimum": 1024, "maximum": 65535 },
+        "autoOpen": { "type": "boolean" },
+        "refreshIntervalSeconds": { "type": "integer", "minimum": 1 }
+      }
+    }
+  }
+}
